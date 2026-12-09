@@ -1,6 +1,6 @@
 {
 	"format": 2,
-	"minecraft": "26.60",
+	"minecraft": "26.70",
 	"about": "The headings a block list is grouped under, in the order they are tried: shell globs on the block id, first match wins.",
 	"categories": [
 		{
@@ -431,7 +431,8 @@
 		{
 			"name": "Calcite",
 			"match": [
-				"calcite"
+				"calcite",
+				"*calcite*"
 			]
 		},
 		{
@@ -622,6 +623,10 @@
 			"match": [
 				"ice",
 				"*ice",
+				"*ice_brick*",
+				"*snow_brick*",
+				"icicle",
+				"ice_crystal",
 				"snow",
 				"snow_layer",
 				"water",

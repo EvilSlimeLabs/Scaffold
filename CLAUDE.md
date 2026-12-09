@@ -111,7 +111,7 @@ tools/                     the scripts that build the data, and the ones that ch
     vanilla.py             blocks drawn the way Minecraft draws them: furnaces, portals, cakes, candles, copper bulbs, water
     mounted.py             signs, doors, campfires, pots, brewing
     growing.py             crops, compost, coral, petals
-    crossed.py             fire, dripstone, sulfur spikes
+    crossed.py             fire, dripstone, sulfur spikes, icicles
     plants.py              the crossed plants and the sunflower
     furniture.py           beds, lecterns, conduits
     heads.py               the mob heads
@@ -143,7 +143,7 @@ redstone_tweaks/           submodule: the archival mirror of Redstone Tweaks, wh
 .github/workflows/         pypi.yml, the one workflow
 ```
 
-`bedrock-samples/`, `bedrock_tweaks/`, `be_tech_pack/` and `redstone_tweaks/` are git submodules and none is read at run time. `bedrock-samples/` is Mojang's own: the game's resource pack, its behaviour pack and its block metadata, current the day an update ships. **The tools find it through `pyproject.toml`'s `[tool.scaffold.sources]`**, a table of three folders read by `tools/sources.py`: `resource_pack`, `behavior_pack` and `metadata`. Pointing them at another copy is a change to that table alone; nothing names the submodule's path but it. TechPack is the source `tools/vendor/tech_pack.py` copies from — `scaffold/techpack/` is what the program actually reads.
+`bedrock-samples/`, `bedrock_tweaks/`, `be_tech_pack/` and `redstone_tweaks/` are git submodules and none is read at run time. `bedrock-samples/` is Mojang's own: the game's resource pack, its behaviour pack and its block metadata, current the day an update ships. **The tools find it through `pyproject.toml`'s `[tool.scaffold.sources]`**, a table of three folders read by `tools/sources.py`: `resource_pack`, `behavior_pack` and `metadata`. Pointing them at another copy is a change to that table alone; nothing names the submodule's path but it. **An update is prepared from its preview without moving the submodule**: `SCAFFOLD_PREVIEW` names a checkout of a preview tag, a `git worktree` of the submodule, and the three folders are read from there while the tables go on naming the release the submodule is on. No release of Scaffold is built against a preview; the submodule moves when the game's release ships, and the update is checked against it once more before Scaffold claims to support it. TechPack is the source `tools/vendor/tech_pack.py` copies from — `scaffold/techpack/` is what the program actually reads.
 
 ---
 

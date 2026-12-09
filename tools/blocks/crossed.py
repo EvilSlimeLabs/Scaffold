@@ -22,7 +22,8 @@ texture outright.
 
 A sulfur spike is the same block with a different quarry: the same two states,
 the same five thicknesses, and its own ten pictures. Its merge is filed as
-`tip_merge` and everything else matches.
+`tip_merge` and everything else matches. An icicle is the same again, with
+five pictures that all point down and a cap of frost on its base.
 
 Nothing here is needed at run time. Re-run `tools/blocks/simplify.py`
 afterwards.
@@ -98,35 +99,68 @@ def cross(texture, window=None):
 FIRE = {"default": cross("@up")}
 
 
-# --- pointed dripstone and sulfur spikes -------------------------------------
+# --- pointed dripstone, sulfur spikes and icicles ---------------------------
 #
 # Five thicknesses, each drawn one way up on the floor and the other hanging
 # from the ceiling, so ten pictures and ten forms. `hanging` arrives as 0 or 1
 # and joins `dripstone_thickness` the way core.py joins shape states, which
 # sorts them by the name of the state: thickness first, then hanging.
+#
+# The three blocks differ only in the files their pictures are in. Sulfur files
+# its merge under the name of the tip it merges into. An icicle's pictures all
+# point down, one per thickness, so both values of `hanging` read the same one;
+# it files its frustum as `frustrum` and its merge as `tip_merge`.
 THICKNESSES = ("tip", "frustum", "middle", "base", "merge")
 ## a spike hanging from the ceiling points down, and that is the picture filed
 ## under "down"
 POINTING = {"1": "down", "0": "up"}
-## sulfur files its merge under the name of the tip it merges into
-SULFUR_NAMES = {"merge": "tip_merge"}
 
 
-def spikes(prefix, names=None):
-    """One form per thickness per way up, each naming its own picture."""
+def pointing(prefix, names=None):
+    """The picture of a spike filed as <prefix>_<way>_<thickness>."""
     names = names or {}
+    return lambda thickness, way: "%s_%s_%s" % (prefix, way, names.get(thickness, thickness))
+
+
+def spikes(picture, default="tip-0", extra=None):
+    """One form per thickness per way up, each naming its own picture, and
+    whatever `extra` adds to a thickness's cross."""
+    extra = extra or {}
     forms = {}
     for thickness in THICKNESSES:
         for hanging, way in POINTING.items():
-            drawn = names.get(thickness, thickness)
-            texture = BLOCKS % ("%s_%s_%s" % (prefix, way, drawn))
-            forms["%s-%s" % (thickness, hanging)] = cross(texture)
-    forms["default"] = forms["tip-0"]
+            cubes = cross(BLOCKS % picture(thickness, way))
+            forms["%s-%s" % (thickness, hanging)] = cubes + extra.get(thickness, [])
+    forms["default"] = forms[default]
     return forms
 
 
-DRIPSTONE = spikes("pointed_dripstone")
-SULFUR = spikes("sulfur_spike", SULFUR_NAMES)
+# The icicle's base is the game's `geometry.icicle_base`: the cross under a cap
+# of frost, a plate across the top wearing `icicle_top` and a plane down each
+# side wearing the fringe in `icicle_side`. The cap keeps a ghost block's gap
+# from the edges of its cell so it does not share a plane with the block above
+# or beside it.
+ICICLE_NAMES = {"frustum": "frustrum", "merge": "tip_merge"}
+FULL = {face: (0, 0, 16, 16) for face in FACES}
+GAP = 0.4
+
+
+def icicle_cap():
+    top = BLOCKS % "icicle_top"
+    side = BLOCKS % "icicle_side"
+    inner = 16 - 2 * GAP
+    tall = 16 - GAP
+    return [Cube((inner, THIN, inner), (GAP, tall - THIN, GAP), top, window=FULL),
+            Cube((inner, tall, THIN), (GAP, 0, GAP), side, window=FULL),
+            Cube((inner, tall, THIN), (GAP, 0, 16 - GAP - THIN), side, window=FULL),
+            Cube((THIN, tall, inner), (GAP, 0, GAP), side, window=FULL),
+            Cube((THIN, tall, inner), (16 - GAP - THIN, 0, GAP), side, window=FULL)]
+
+
+DRIPSTONE = spikes(pointing("pointed_dripstone"))
+SULFUR = spikes(pointing("sulfur_spike", {"merge": "tip_merge"}))
+ICICLE = spikes(lambda thickness, way: "icicle_" + ICICLE_NAMES.get(thickness, thickness),
+                default="tip-1", extra={"base": icicle_cap()})
 
 
 def main():
@@ -142,6 +176,11 @@ def main():
     write("sulfur_spike", SULFUR)
     unturn("sulfur_spike")
     define(["sulfur_spike"], "sulfur_spike")
+
+    write("icicle", ICICLE)
+    _tables.rules("icicle", data={"join": ["dripstone_thickness", "hanging"]})
+    unturn("icicle")
+    define(["icicle"], "icicle")
     print("now re-run tools/blocks/simplify.py")
 
 

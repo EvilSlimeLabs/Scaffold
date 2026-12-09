@@ -33,7 +33,7 @@ import time
 STEPS = [
     ("tools.blocks.mounted", "bells, signs, doors, campfires, pots"),
     ("tools.blocks.growing", "crops, eggs, compost, coral"),
-    ("tools.blocks.crossed", "fire, dripstone, sulfur spikes"),
+    ("tools.blocks.crossed", "fire, dripstone, sulfur spikes, icicles"),
     ## before blocks.faces, which pins the two block tall flowers' textures
     ("tools.blocks.plants", "the crossed plants and the sunflower"),
     ("tools.blocks.furniture", "beds, lecterns, conduits"),

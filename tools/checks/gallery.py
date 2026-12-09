@@ -586,7 +586,14 @@ ONLY_CASES = {"hanging_sign": (
     + [{"hanging": True, "attached_bit": True, "facing_direction": 2,
         "ground_sign_direction": g} for g in range(16)]
     + [{"hanging": False, "attached_bit": False, "facing_direction": f,
-        "ground_sign_direction": 0} for f in (2, 3, 4, 5)])}
+        "ground_sign_direction": 0} for f in (2, 3, 4, 5)]),
+    ## An icicle's `attached_bit` is read by no table, so the cases would never
+    ## vary it; every thickness is given with it both ways, hanging and
+    ## standing, so the real blocks show which states the game draws its frost
+    ## cap on.
+    "icicle": [{"dripstone_thickness": t, "hanging": h, "attached_bit": a}
+               for h in (True, False) for a in (True, False)
+               for t in ("tip", "frustum", "middle", "base", "merge")]}
 
 
 def cases_for(block, family, mojang_states, values, base, shapes,

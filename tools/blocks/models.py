@@ -433,6 +433,11 @@ def torches():
 # Java's, turned to rest facing north. Bedrock tells a powered one from an
 # unpowered one by its id, so each is two families of one shape: the powered
 # one wears the lit board and lit torches.
+#
+# A repeater saved from 26.70 on carries `locked`, and a locked one is Java's
+# locked model, the bedrock bar across in place of the front torch. The form is
+# the delay joined with it, `2-1`; a repeater saved before has no `locked` and
+# reads the delay alone, which is the unlocked model.
 
 def board(lit, top):
     pictures = {"repeater": "repeater_on" if lit else "repeater_off",
@@ -446,11 +451,16 @@ def redstone_components():
     for lit, (repeater, comparator) in ((False, ("repeater", "comparator")),
                                         (True, ("repeater_on", "comparator_on"))):
         suffix = "_on" if lit else ""
-        write(repeater, {str(delay): java.model("repeater_%dtick%s" % (delay + 1, suffix),
-                                                board(lit, "repeater"), half_turn=True)
-                         for delay in range(4)},
+        forms = {}
+        for delay in range(4):
+            model = "repeater_%dtick%s" % (delay + 1, suffix)
+            for name in (str(delay), "%d-0" % delay):
+                forms[name] = java.model(model, board(lit, "repeater"), half_turn=True)
+            forms["%d-1" % delay] = java.model(model + "_locked", board(lit, "repeater"),
+                                               half_turn=True)
+        write(repeater, forms,
               ["powered_repeater" if lit else "unpowered_repeater"],
-              data={"number": ["repeater_delay"]},
+              data={"join": ["repeater_delay", "locked"]},
               turn_by=[{"state": "minecraft:cardinal_direction"}])
         tables.turns(repeater, "minecraft:cardinal_direction")
         name = "comparator_on" if lit else "comparator"

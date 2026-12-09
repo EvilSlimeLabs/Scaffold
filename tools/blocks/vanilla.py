@@ -419,16 +419,22 @@ def pictured():
     tables.forms("respawn_anchor", copy.deepcopy(plain))
     tables.rules("respawn_anchor", texture_by={"state": "respawn_anchor_charge"})
     tables.define(["respawn_anchor"], "respawn_anchor")
+    ## four pictures, one per crack; `age` counts the cracks and an age past
+    ## the last picture reads the last
+    tables.forms("brittle_ice", copy.deepcopy(plain))
+    tables.rules("brittle_ice", texture_by={"state": "age"})
+    tables.define(["brittle_ice"], "brittle_ice")
 
 
 # --- amethyst ------------------------------------------------------------------------
 #
 # Buds and clusters are the crossed plant, pointing out of the face of the block
 # they grew on, which `minecraft:block_face` names: up when they stand on the
-# floor, down hanging from a ceiling, and the four sides on a wall.
+# floor, down hanging from a ceiling, and the four sides on a wall. An ice
+# crystal grows the same way and is drawn the same way, from its one picture.
 
 AMETHYST = ["small_amethyst_bud", "medium_amethyst_bud", "large_amethyst_bud",
-            "amethyst_cluster"]
+            "amethyst_cluster", "ice_crystal"]
 POINTING = {"up": [0, 0, 0], "down": [180, 0, 0], "north": [90, 0, 0],
             "south": [270, 0, 0], "west": [0, 0, 270], "east": [0, 0, 90]}
 

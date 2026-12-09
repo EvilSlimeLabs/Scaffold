@@ -260,7 +260,10 @@ class WindowFitsTests(unittest.TestCase):
     def test_the_window_is_as_tall_as_it_says_it_is(self):
         from scaffold.ui import scaffold_gui
 
-        self.assertEqual(self.app.winfo_height(), scaffold_gui.WINDOW_TALL)
+        ## the geometry is given unscaled and CustomTkinter multiplies it by the
+        ## desktop's scale, so on a machine at 125% the window is 125% as tall
+        self.assertEqual(self.app.winfo_height(),
+                         self.app._apply_window_scaling(scaffold_gui.WINDOW_TALL))
 
 
 class TransparencyTests(unittest.TestCase):

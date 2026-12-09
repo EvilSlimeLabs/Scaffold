@@ -1,6 +1,6 @@
 {
 	"format": 2,
-	"minecraft": "26.60",
+	"minecraft": "26.70",
 	"about": "The name a block list gives each block id and variant.",
 	"names": {
 		"minecraft:raw_iron_block": {
@@ -4404,6 +4404,96 @@
 		},
 		"minecraft:underwater_tnt": {
 			"default": "Underwater Tnt"
+		},
+		"minecraft:brittle_ice": {
+			"default": "Brittle Ice"
+		},
+		"minecraft:calcite_double_slab": {
+			"default": "Calcite Double Slab"
+		},
+		"minecraft:calcite_pillar": {
+			"default": "Calcite Pillar"
+		},
+		"minecraft:calcite_slab": {
+			"default": "Calcite Slab"
+		},
+		"minecraft:calcite_stairs": {
+			"default": "Calcite Stairs"
+		},
+		"minecraft:calcite_wall": {
+			"default": "Calcite Wall"
+		},
+		"minecraft:chiseled_packed_ice": {
+			"default": "Chiseled Packed Ice"
+		},
+		"minecraft:chiseled_soulshale": {
+			"default": "Chiseled Soulshale"
+		},
+		"minecraft:ice_crystal": {
+			"default": "Ice Crystal"
+		},
+		"minecraft:icicle": {
+			"default": "Icicle"
+		},
+		"minecraft:packed_ice_brick_double_slab": {
+			"default": "Packed Ice Brick Double Slab"
+		},
+		"minecraft:packed_ice_brick_slab": {
+			"default": "Packed Ice Brick Slab"
+		},
+		"minecraft:packed_ice_brick_stairs": {
+			"default": "Packed Ice Brick Stairs"
+		},
+		"minecraft:packed_ice_brick_wall": {
+			"default": "Packed Ice Brick Wall"
+		},
+		"minecraft:packed_ice_bricks": {
+			"default": "Packed Ice Bricks"
+		},
+		"minecraft:polished_calcite": {
+			"default": "Polished Calcite"
+		},
+		"minecraft:polished_calcite_brick_double_slab": {
+			"default": "Polished Calcite Brick Double Slab"
+		},
+		"minecraft:polished_calcite_brick_slab": {
+			"default": "Polished Calcite Brick Slab"
+		},
+		"minecraft:polished_calcite_brick_stairs": {
+			"default": "Polished Calcite Brick Stairs"
+		},
+		"minecraft:polished_calcite_brick_wall": {
+			"default": "Polished Calcite Brick Wall"
+		},
+		"minecraft:polished_calcite_bricks": {
+			"default": "Polished Calcite Bricks"
+		},
+		"minecraft:polished_calcite_double_slab": {
+			"default": "Polished Calcite Double Slab"
+		},
+		"minecraft:polished_calcite_slab": {
+			"default": "Polished Calcite Slab"
+		},
+		"minecraft:polished_calcite_stairs": {
+			"default": "Polished Calcite Stairs"
+		},
+		"minecraft:polished_calcite_wall": {
+			"default": "Polished Calcite Wall"
+		},
+		"minecraft:snow_brick_double_slab": {
+			"default": "Snow Brick Double Slab"
+		},
+		"minecraft:snow_brick_slab": {
+			"default": "Snow Brick Slab"
+		},
+		"minecraft:snow_brick_stairs": {
+			"default": "Snow Brick Stairs"
+		},
+		"minecraft:snow_brick_wall": {
+			"default": "Snow Brick Wall"
+		},
+		"minecraft:snow_bricks": {
+			"default": "Snow Bricks"
 		}
 	}
 }
